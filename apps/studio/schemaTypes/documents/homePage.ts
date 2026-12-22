@@ -47,6 +47,12 @@ export default defineType({
       ]
     },
     {
+      name: 'extraText',
+      title: 'Extra Text',
+      description: 'Optional text shown just above the AA Resource Links',
+      type: 'blockContent',
+    },
+    {
       name: 'resourceLinksSection',
       title: 'AA Resource Links',
       type: 'object',

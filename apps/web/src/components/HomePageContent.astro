@@ -15,6 +15,13 @@ const t = {
   ru: { when: 'Когда', where: 'Где', languages: 'Языки', phone: 'Телефон', callUs: 'Позвоните нам' },
 }[locale];
 
+// Clearing the field in Studio can leave a blank paragraph behind, which would still take up space.
+const hasExtraText = Boolean(
+  data.extraText?.some((block) =>
+    block._type === 'image' ? block.asset : block.children?.some((span) => span.text?.trim()),
+  ),
+);
+
 const resourceLinksSection = data.resourceLinksSection;
 const resourceItems =
   resourceLinksSection?.items?.filter((item) => item?.label && item?.href) ?? [];
@@ -99,6 +106,12 @@ const mapEmbedUrl =
           </div>
         )}
       </div>
+    </div>
+  )}
+
+  {hasExtraText && (
+    <div class="mt-12 space-y-4 [&_ul]:list-disc [&_ul]:pl-6 [&_a]:text-[#0B4A78] [&_a]:underline">
+      <PortableText value={data.extraText!} />
     </div>
   )}
 
