@@ -20,6 +20,8 @@
   "dependencies": {
     "@portabletext/editor": "^4.3.7",
     "@sanity/document-internationalization": "^4.1.1",
+    "@sanity/locale-ru-kz": "^1.1.38",
+    "@sanity/locale-uk-ua": "^1.1.39",
     "@sanity/ui": "^3.1.11",
     "@sanity/vision": "^5.7.0",
     "react": "^19.1",
