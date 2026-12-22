@@ -32,6 +32,7 @@ export const homePageQuery = groq`*[_type == "homePage" && language == $locale][
     time,
     languages
   },
+  extraText,
   resourceLinksSection{
     sectionTitle,
     description,

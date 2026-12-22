@@ -1399,6 +1399,14 @@
         },
         "optional": true
       },
+      "extraText": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "inline",
+          "name": "blockContent"
+        },
+        "optional": true
+      },
       "resourceLinksSection": {
         "type": "objectAttribute",
         "value": {
