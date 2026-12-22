@@ -152,6 +152,7 @@ export type BlockContent = Array<
       media?: unknown;
       hotspot?: SanityImageHotspot;
       crop?: SanityImageCrop;
+      size?: "small" | "medium" | "full";
       _type: "image";
       _key: string;
     }

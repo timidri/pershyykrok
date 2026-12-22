@@ -76,6 +76,24 @@ export default defineType({
     defineArrayMember({
       type: 'image',
       options: {hotspot: true},
+      fields: [
+        {
+          name: 'size',
+          title: 'Size on the page',
+          description: 'On phones, images always use the full width.',
+          type: 'string',
+          initialValue: 'medium',
+          options: {
+            layout: 'radio',
+            direction: 'horizontal',
+            list: [
+              {title: 'Small', value: 'small'},
+              {title: 'Medium', value: 'medium'},
+              {title: 'Full width', value: 'full'},
+            ],
+          },
+        },
+      ],
     }),
   ],
 })
