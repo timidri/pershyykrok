@@ -3,6 +3,8 @@ import {structureTool, type StructureBuilder} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
 import {schemaTypes} from './schemaTypes'
 import { documentInternationalization } from '@sanity/document-internationalization'
+import {ruKZLocale} from '@sanity/locale-ru-kz'
+import {ukUALocale} from '@sanity/locale-uk-ua'
 import {PortableTextEditorPlugins} from './plugins/pte'
 import { previewAction } from './plugins/previewAction'
 import { deployAction } from './plugins/deployAction'
@@ -23,6 +25,13 @@ export default defineConfig({
 
   schema: {
     types: schemaTypes,
+  },
+  i18n: {
+    // Sanity opens in the last locale listed unless the user has picked one, so English goes last.
+    locales: (prev) => [
+      ...prev.filter((locale) => locale.id !== 'en-US'),
+      ...prev.filter((locale) => locale.id === 'en-US'),
+    ],
   },
   document: {
     actions: (prev, context) => {
@@ -95,5 +104,7 @@ export default defineConfig({
       ],
       schemaTypes: ['homePage', 'page', 'faq', 'selfTest'], 
       languageField: 'language'
-    })
+    }),
+    ruKZLocale(),
+    ukUALocale(),
   ],})
